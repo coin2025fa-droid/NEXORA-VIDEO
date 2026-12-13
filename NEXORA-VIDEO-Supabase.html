@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NEXORA VIDEO AI</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364d;--text:#f4f7fb;--muted:#9eacc0;--green:#43d6a0;--blue:#6aa9ff;--pink:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#172b42 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:#071321;font-weight:900;font-size:21px}.brand b{display:block;letter-spacing:1px;font-size:17px}.brand small{color:var(--muted);font-size:11px}
+.pill{border:1px solid #31516a;background:#14283a;color:#a9e9d2;padding:7px 12px;border-radius:30px;font-size:12px}
+.hero{text-align:center;margin:18px auto 28px;max-width:680px}.hero h1{font-size:clamp(25px,5vw,39px);line-height:1.35;margin:0 0 9px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:linear-gradient(160deg,#142136,#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0002}.card h2{font-size:17px;margin:0 0 14px}.label{display:block;font-size:13px;color:#d8e2ee;margin:0 0 8px}
+.upload{border:1.5px dashed #46617c;border-radius:16px;min-height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;cursor:pointer;background:#0d1828;overflow:hidden;position:relative}
+.upload input{display:none}.upload .placeholder{color:var(--muted)}.upload .upicon{font-size:34px;color:var(--green);display:block}.upload img{max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;display:none}
+textarea{width:100%;min-height:145px;resize:vertical;background:#0c1727;border:1px solid #30445e;border-radius:13px;padding:13px;color:var(--text);font:14px/1.8 Tahoma,Arial;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--green)}
+.hint{color:var(--muted);font-size:11px;margin-top:6px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}select{width:100%;background:#0c1727;border:1px solid #30445e;color:var(--text);padding:11px;border-radius:11px;font:13px Tahoma}
+.btn{width:100%;border:0;border-radius:13px;padding:14px 16px;font:bold 15px Tahoma;cursor:pointer;background:linear-gradient(100deg,#42d6a0,#65b6ff);color:#071522;margin-top:16px}.btn:disabled{opacity:.55;cursor:wait}
+.sidebox{background:#0d1828;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.sidebox strong{display:block;margin-bottom:5px}.sidebox p{color:var(--muted);font-size:12px;margin:0}.feature{display:flex;gap:10px;margin:13px 0;align-items:flex-start}.feature i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1b3544;color:var(--green);flex-shrink:0}.feature b{font-size:13px}.feature small{display:block;color:var(--muted);font-size:11px}
+.status{display:none;margin-top:13px;border-radius:12px;padding:11px;background:#1b3440;color:#b9f4dd;font-size:12px}
+.history{margin-top:18px}.history-head{display:flex;justify-content:space-between;align-items:center}.history-head h2{margin:0 0 12px;font-size:17px}.empty{border:1px dashed #33465f;color:var(--muted);text-align:center;padding:22px;border-radius:14px;font-size:13px}
+.footer{text-align:center;color:#718198;font-size:11px;margin-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 35px}.hero{margin-top:10px}.card{padding:15px}}
+
+.auth-screen{max-width:460px;margin:7vh auto 30px;background:linear-gradient(160deg,#142136,#101a2a);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0005}
+.auth-screen .auth-logo{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:#071321;font-weight:900;font-size:28px}
+.auth-screen h1{text-align:center;font-size:23px;margin:0}.auth-screen .sub{text-align:center;color:var(--muted);font-size:12px;margin:5px 0 20px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#0b1524;padding:5px;border-radius:12px;margin-bottom:18px}
+.auth-tabs button{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:10px;font:13px Tahoma;cursor:pointer}
+.auth-tabs button.active{background:#20364a;color:#c8f8e4}
+.auth-field{margin:12px 0}.auth-field input{width:100%;padding:12px;border-radius:11px;border:1px solid #30445e;background:#0c1727;color:var(--text);font:14px Tahoma;outline:none}
+.auth-note{color:var(--muted);font-size:11px;text-align:center;margin-top:12px;min-height:18px}
+.auth-extra{display:flex;justify-content:center;margin-top:10px}.link-btn{border:0;background:none;color:#9fdcc9;text-decoration:underline;font:12px Tahoma;cursor:pointer}
+.user-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.logout{border:1px solid #46617c;background:#14283a;color:#d8e2ee;border-radius:20px;padding:7px 11px;font:12px Tahoma;cursor:pointer}
+#appContent{display:none}
+
+</style>
+</head>
+<body>
+<section class="auth-screen" id="authScreen">
+ <div class="auth-logo">N</div>
+ <h1>NEXORA VIDEO AI</h1>
+ <div class="sub">أنشئ حسابك وابدأ بتحويل صورك إلى فيديو</div>
+ <div class="auth-tabs">
+  <button type="button" class="active" id="loginTab">تسجيل الدخول</button>
+  <button type="button" id="signupTab">إنشاء حساب</button>
+ </div>
+ <form id="authForm">
+  <div class="auth-field" id="nameField" style="display:none"><label class="label" for="fullName">الاسم</label><input id="fullName" autocomplete="name" placeholder="اكتب اسمك"></div>
+  <div class="auth-field"><label class="label" for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+  <div class="auth-field"><label class="label" for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="ستة أحرف على الأقل"></div>
+  <button class="btn" id="authSubmit" type="submit" style="margin-top:8px">تسجيل الدخول</button>
+ </form>
+ <div class="auth-extra"><button type="button" class="link-btn" id="forgotPassword">نسيت كلمة المرور؟</button></div>
+ <div class="auth-note" id="authNote">سجّل الدخول أو أنشئ حساباً جديداً باستخدام بريدك الإلكتروني.</div>
+</section>
+<div id="appContent">
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">N</div><div><b>NEXORA VIDEO AI</b><small>حوّل صورك إلى مشاهد متحركة بالذكاء الاصطناعي</small></div></div>
+ <div class="user-tools"><span class="pill" id="userEmail">الحساب</span><button class="logout" id="logoutBtn" type="button">تسجيل الخروج</button></div>
+</header>
+<section class="hero">
+ <h1>صوّرتك… <span>قصتك تتحرك</span></h1>
+ <p>ارفع صورة، اكتب المشهد الذي تتخيله، واستعد لرؤية فكرتك تتحول إلى فيديو.</p>
+</section>
+<main class="grid">
+ <section class="card">
+  <h2>🎬 إنشاء فيديو جديد</h2>
+  <label class="label" for="photo">1. اختر الصورة التي تريد تحريكها</label>
+  <label class="upload" for="photo">
+   <input id="photo" type="file" accept="image/*">
+   <div class="placeholder" id="placeholder"><span class="upicon">＋</span><b>اضغط هنا لاختيار صورة</b><div class="hint">PNG أو JPG — اختر صورة واضحة</div></div>
+   <img id="preview" alt="معاينة الصورة المختارة">
+  </label>
+  <div style="margin-top:17px">
+   <label class="label" for="prompt">2. اكتب وصف الفيديو</label>
+   <textarea id="prompt" placeholder="مثال: حافظ على ملامح الشخص وشعره، واجعله يرتدي زي برشلونة رقم 10، ثم ينطلق بالكرة في ملعب ممتلئ بالجماهير ويسدد نحو المرمى بتصوير سينمائي واقعي..."></textarea>
+   <div class="hint">يمكنك كتابة وصفك باللغة العربية وبالتفاصيل التي تريدها.</div>
+  </div>
+  <div class="controls">
+   <div><label class="label" for="duration">مدة الفيديو</label><select id="duration"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select></div>
+   <div><label class="label" for="quality">جودة الفيديو</label><select id="quality"><option>720p</option><option>1080p</option></select></div>
+  </div>
+  <button class="btn" id="generate">✦ إنشاء الفيديو بالذكاء الاصطناعي</button>
+  <div class="status" id="status" role="status"></div>
+ </section>
+ <aside class="card">
+  <h2>✨ أدوات NEXORA</h2>
+  <div class="sidebox"><strong>حافظ على هوية الشخصية</strong><p>نهدف إلى تثبيت ملامح الوجه والشعر قدر الإمكان أثناء تغير الحركة والمشهد. النتيجة تعتمد على محرك التوليد.</p></div>
+  <div class="feature"><i>◈</i><div><b>فهم الوصف العربي</b><small>اكتب فكرتك بلغتك وبأسلوبك.</small></div></div>
+  <div class="feature"><i>◎</i><div><b>تغيير الملابس والخلفية</b><small>صف المكان والملابس والحركة التي تريدها.</small></div></div>
+  <div class="feature"><i>▶</i><div><b>معاينة الفيديو وحفظه</b><small>ستظهر الفيديوهات التي تم إنشاؤها في سجلّك.</small></div></div>
+  <div class="sidebox" style="margin-top:18px"><strong>رصيد حسابك</strong><p id="walletBalance">جارٍ تحميل الرصيد...</p></div>
+  <div class="sidebox"><strong>باقات الاشتراك</strong><p id="plansList">جارٍ تحميل الباقات...</p></div>
+ </aside>
+</main>
+<section class="card history">
+ <div class="history-head"><h2>🕘 سجل الفيديوهات</h2><span class="hint">أحدث المشاريع</span></div>
+ <div class="empty" id="history">جارٍ تحميل سجل الفيديوهات...</div>
+</section>
+<div class="footer">NEXORA VIDEO AI · واجهة تجريبية للعرض فقط</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// إعدادات مشروع Supabase: المفتاح publishable آمن للاستخدام في واجهة العميل.
+const SUPABASE_URL = 'https://abemxuvobaqeueiczmvh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_nCIOGA4wJZt-aopo4vIdQw_ZK97cehY';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = (id) => document.getElementById(id);
+const photo=$('photo'), preview=$('preview'), placeholder=$('placeholder');
+photo.addEventListener('change',()=>{
+ const file=photo.files&&photo.files[0]; if(!file)return;
+ if(!file.type.startsWith('image/')){alert('يرجى اختيار ملف صورة.');photo.value='';return;}
+ const reader=new FileReader();reader.onload=e=>{preview.src=e.target.result;preview.style.display='block';placeholder.style.display='none';};reader.readAsDataURL(file);
+});
+$('generate').addEventListener('click',()=>{
+ const status=$('status');
+ if(!photo.files.length){alert('اختر صورة أولاً.');return;}
+ if(!$('prompt').value.trim()){alert('اكتب وصف الفيديو أولاً.');return;}
+ status.style.display='block';
+ status.textContent='تم التحقق من الصورة والوصف محلياً. إنشاء الفيديو الحقيقي يحتاج إلى ربط محرك توليد وخادم آمن، ولم يتم تفعيله بعد.';
+});
+
+let authMode='login';
+let currentUser=null;
+const loginTab=$('loginTab'), signupTab=$('signupTab');
+const nameField=$('nameField'), authSubmit=$('authSubmit'), authNote=$('authNote');
+function showAuthMessage(message, isError=false){authNote.textContent=message;authNote.style.color=isError?'#ffaaa8':'var(--muted)';}
+function setAuthMode(mode){
+ authMode=mode;
+ loginTab.classList.toggle('active',mode==='login'); signupTab.classList.toggle('active',mode==='signup');
+ nameField.style.display=mode==='signup'?'block':'none';
+ $('fullName').required=mode==='signup';
+ $('password').autocomplete=mode==='signup'?'new-password':'current-password';
+ authSubmit.textContent=mode==='signup'?'إنشاء الحساب':'تسجيل الدخول';
+ showAuthMessage(mode==='signup'?'أدخل اسمك وبريدك وكلمة مرور من 6 أحرف على الأقل.':'أدخل بريدك الإلكتروني وكلمة المرور لتسجيل الدخول.');
+}
+loginTab.addEventListener('click',()=>setAuthMode('login'));
+signupTab.addEventListener('click',()=>setAuthMode('signup'));
+
+async function loadUserData(user){
+ $('userEmail').textContent=user.email||'حسابي';
+ $('walletBalance').textContent='جارٍ تحميل الرصيد...';
+ $('plansList').textContent='جارٍ تحميل الباقات...';
+ $('history').textContent='لا توجد فيديوهات بعد. ابدأ بإنشاء أول مشروع لك.';
+ const [profileRes,walletRes,plansRes,jobsRes]=await Promise.all([
+  supabaseClient.from('profiles').select('full_name,role').eq('id',user.id).maybeSingle(),
+  supabaseClient.from('wallets').select('free_credits,paid_credits').eq('user_id',user.id).maybeSingle(),
+  supabaseClient.from('subscription_plans').select('name,description,credits,duration_days,price').eq('is_active',true).order('credits'),
+  supabaseClient.from('video_jobs').select('id,prompt,status,duration_seconds,quality,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10)
+ ]);
+ if(profileRes.error) console.warn('profiles:',profileRes.error.message);
+ if(walletRes.error) console.warn('wallets:',walletRes.error.message);
+ if(plansRes.error) console.warn('plans:',plansRes.error.message);
+ if(jobsRes.error) console.warn('video_jobs:',jobsRes.error.message);
+ if(walletRes.data){
+  const free=Number(walletRes.data.free_credits||0), paid=Number(walletRes.data.paid_credits||0);
+  $('walletBalance').textContent=`الرصيد المجاني: ${free} · الرصيد المدفوع: ${paid} · الإجمالي: ${free+paid}`;
+ }else{$('walletBalance').textContent='لم يتم العثور على محفظة لهذا الحساب بعد.';}
+ if(plansRes.data && plansRes.data.length){
+  $('plansList').innerHTML=plansRes.data.map(p=>`<div style="margin:7px 0"><b>${escapeHtml(p.name)}</b> — ${Number(p.credits)||0} رصيد · ${Number(p.duration_days)||0} يوم · السعر: ${Number(p.price)||0}</div>`).join('');
+ }else{$('plansList').textContent='لا توجد باقات نشطة حالياً.';}
+ if(jobsRes.data && jobsRes.data.length){
+  $('history').innerHTML=jobsRes.data.map(j=>`<div style="text-align:right;padding:9px 2px;border-bottom:1px solid #26364d"><b>${escapeHtml((j.prompt||'مشروع فيديو').slice(0,100))}</b><div class="hint">الحالة: ${escapeHtml(j.status||'—')} · ${Number(j.duration_seconds)||5} ثوانٍ · ${escapeHtml(j.quality||'720p')}</div></div>`).join('');
+ }
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showSignedIn(user){
+ currentUser=user;
+ $('authScreen').style.display='none';
+ $('appContent').style.display='block';
+ loadUserData(user).catch(err=>console.error('تعذر تحميل بيانات الحساب:',err));
+}
+function showSignedOut(){
+ currentUser=null;
+ $('appContent').style.display='none';
+ $('authScreen').style.display='block';
+}
+
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=$('email').value.trim();
+ const password=$('password').value;
+ authSubmit.disabled=true;
+ showAuthMessage(authMode==='signup'?'جارٍ إنشاء الحساب...':'جارٍ تسجيل الدخول...');
+ try{
+  if(authMode==='signup'){
+   const fullName=$('fullName').value.trim();
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+   if(error) throw error;
+   if(data.session){showSignedIn(data.user);}
+   else{showAuthMessage('تم إنشاء الحساب. افتح رسالة التأكيد التي أرسلناها إلى بريدك الإلكتروني، ثم ارجع وسجّل الدخول.');setAuthMode('login');showAuthMessage('تم إنشاء الحساب. تحقق من بريدك الإلكتروني واضغط رابط التأكيد، ثم سجّل الدخول.');}
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   showSignedIn(data.user);
+  }
+ }catch(err){showAuthMessage(err.message||'تعذر إكمال العملية. تحقق من البيانات وحاول مجدداً.',true);}
+ finally{authSubmit.disabled=false;}
+});
+
+$('forgotPassword').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!email){showAuthMessage('اكتب بريدك الإلكتروني أولاً ثم اضغط نسيت كلمة المرور.',true);return;}
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
+  if(error) throw error;
+  showAuthMessage('إذا كان البريد مسجلاً، فستصلك رسالة تحتوي على رابط إعادة تعيين كلمة المرور.');
+ }catch(err){showAuthMessage(err.message||'تعذر إرسال رابط الاستعادة.',true);}
+});
+
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){alert('تعذر تسجيل الخروج: '+error.message);return;}
+ showSignedOut();
+});
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(session?.user){showSignedIn(session.user);}else if(event==='SIGNED_OUT'){showSignedOut();}
+});
+(async()=>{
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error) throw error;
+  if(data.session?.user) showSignedIn(data.session.user); else showSignedOut();
+ }catch(err){showAuthMessage('تعذر الاتصال بخدمة الحسابات. تحقق من اتصال الإنترنت ثم أعد فتح الصفحة.',true);console.error(err);}
+})();
+</script>
+</body>
+</html>
